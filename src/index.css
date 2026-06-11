@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-bisque text-ink font-sans antialiased;
+    overscroll-behavior-y: none;
+  }
+  /* 보이는 포커스 링 — 접근성 */
+  :focus-visible {
+    outline: 3px solid #2e5aac;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+@layer utilities {
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* 구멍 상태 전환 펄스 — SVG 전용 (transform-origin을 도형 중심으로) */
+.svg-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: svgHolePulse 0.5s ease-out;
+}
+.svg-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: svgHoleRing 0.5s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes svgHolePulse {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes svgHoleRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+/* prefers-reduced-motion: 펄스·전환 생략 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
