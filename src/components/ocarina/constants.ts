@@ -13,65 +13,65 @@ export interface HoleCircle {
 }
 
 /**
- * 앞면 구멍 좌표 — 설계 고정값.
- * 규칙: (a) 왼손 4개는 좌상단 호, 오른손 4개는 우하향 대각선
- *       (b) 보조구멍 2개는 작게 각 손 옆에
- *       (c) 뒷면은 앞면의 좌우반전
+ * 앞면 구멍 좌표 — 10홀 도자기 오카리나 사진 기준으로 재배치.
+ * 규칙: (a) 왼손 4개는 윗면 능선을 따라 완만한 호
+ *       (b) 오른손 4개는 꼬리 쪽으로 작아지며 내려가는 대각선
+ *       (c) 보조구멍 2개는 실제 악기처럼 주 구멍 사이에 작게 배치
  */
 export const FRONT_HOLES: HoleCircle[] = [
-  { id: "L5", cx: 215, cy: 140, r: 12 },
-  { id: "L4", cx: 300, cy: 118, r: 16 },
-  { id: "L3", cx: 385, cy: 108, r: 18 },
-  { id: "L2", cx: 468, cy: 112, r: 17 },
-  { id: "LS", cx: 497, cy: 158, r: 7 },
-  { id: "R2", cx: 560, cy: 170, r: 18 },
-  { id: "R3", cx: 635, cy: 182, r: 17 },
-  { id: "R4", cx: 705, cy: 192, r: 14 },
-  { id: "R5", cx: 768, cy: 198, r: 12 },
-  { id: "RS", cx: 737, cy: 232, r: 7 },
+  { id: "L5", cx: 224, cy: 146, r: 12 },
+  { id: "L4", cx: 310, cy: 121, r: 16 },
+  { id: "L3", cx: 395, cy: 110, r: 18 },
+  { id: "L2", cx: 478, cy: 115, r: 17 },
+  { id: "LS", cx: 508, cy: 160, r: 7 },
+  { id: "R2", cx: 570, cy: 172, r: 18 },
+  { id: "R3", cx: 646, cy: 184, r: 17 },
+  { id: "R4", cx: 716, cy: 196, r: 14 },
+  { id: "R5", cx: 778, cy: 204, r: 12 },
+  { id: "RS", cx: 748, cy: 236, r: 7 },
 ];
 
 /** 뒷면 구멍 좌표 (엄지 2개) */
 export const BACK_HOLES: HoleCircle[] = [
-  { id: "RT", cx: 350, cy: 215, r: 18 },
-  { id: "LT", cx: 590, cy: 165, r: 20 },
+  { id: "RT", cx: 342, cy: 216, r: 19 },
+  { id: "LT", cx: 592, cy: 166, r: 21 },
 ];
 
 /** 뒷면 노래구멍(에지) — 운지 구멍이 아님. 절대 막힌 표시 금지 */
-export const VOICING = { cx: 660, cy: 275, rx: 22, ry: 10 };
+export const VOICING = { cx: 658, cy: 276, rx: 27, ry: 12 };
 
 /**
- * 몸통 실루엣 path — 왼쪽이 둥글고 오른쪽 꼬리로 갈수록 가늘어지는 고구마형.
+ * 몸통 실루엣 path — 도자기 오카리나 특유의 부풀어 오른 몸통과 얇아지는 꼬리.
  * 좌표계는 앞면 기준(취구 좌측 하단). 뒷면은 scale(-1,1)로 좌우반전해 재사용.
  */
 export const BODY_PATH = [
-  "M 132 312",
-  "C 70 280, 48 190, 96 122",
-  "C 138 64, 240 44, 350 50",
-  "C 480 57, 610 96, 706 134",
-  "C 783 164, 846 196, 852 224",
-  "C 857 250, 822 266, 757 268",
-  "C 640 272, 520 258, 420 254",
-  "C 330 250, 235 268, 186 288",
-  "C 166 296, 148 304, 132 312",
+  "M 94 306",
+  "C 52 280, 43 219, 73 167",
+  "C 114 96, 220 62, 348 68",
+  "C 483 74, 634 116, 755 166",
+  "C 824 194, 865 226, 858 252",
+  "C 850 280, 797 293, 707 288",
+  "C 587 281, 482 253, 377 263",
+  "C 271 273, 190 304, 126 323",
+  "C 111 327, 101 319, 94 306",
   "Z",
 ].join(" ");
 
 /** 취구(마우스피스) — 좌측 하단에서 왼쪽 아래로 뻗은 짧은 스텁 (앞면 기준) */
 export const MOUTHPIECE = {
   /** 회전된 둥근 사각형으로 그린다 */
-  x: 28,
+  x: 34,
   y: 318,
-  width: 132,
-  height: 52,
-  rx: 22,
+  width: 140,
+  height: 56,
+  rx: 20,
   rotate: -38,
-  pivotX: 130,
-  pivotY: 338,
+  pivotX: 132,
+  pivotY: 340,
 };
 
 /** 유약 광택 타원 (앞면 기준 좌상단) */
-export const GLOSS = { cx: 290, cy: 110, rx: 190, ry: 60, rotate: -12 };
+export const GLOSS = { cx: 316, cy: 112, rx: 198, ry: 56, rotate: -11 };
 
 /** 라벨 위치 */
 export const FRONT_MOUTH_LABEL = { x: 96, y: 408 };
@@ -86,12 +86,16 @@ export const SVG_COLORS = {
   leftHand: "#E0407B",
   rightHand: "#37474F",
   openFill: "#FFFFFF",
-  holeLine: "#B9B2A6",
-  clayLight: "#E2A077",
-  clayDark: "#C97B4A",
-  clayLine: "#A05B33",
+  holeLine: "#A9653C",
+  clayLight: "#F1B284",
+  clayMid: "#D88B55",
+  clayDark: "#B96538",
+  clayDeep: "#7D3E25",
+  clayLine: "#904E2C",
+  holeDark: "#1E130E",
+  holeWall: "#6F3A24",
   ink: "#2B2B2B",
   subtext: "#8A8378",
-  gloss: "rgba(255,255,255,0.08)",
-  glossStrong: "rgba(255,255,255,0.16)",
+  gloss: "rgba(255,255,255,0.18)",
+  glossStrong: "rgba(255,255,255,0.42)",
 } as const;
