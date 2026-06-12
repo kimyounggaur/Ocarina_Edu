@@ -2,7 +2,7 @@ import { memo, useMemo } from "react";
 import type { HoleId } from "../../data/holes";
 import { changedHoles, type Fingering } from "../../data/notes";
 import OcarinaSvg from "./OcarinaSvg";
-import HandGuide from "./HandGuide";
+import AnimatedFingerLayer from "./AnimatedFingerLayer";
 
 export interface FingeringViewProps {
   /** 표시할 음 — closed를 직접 줄 때는 생략 */
@@ -20,7 +20,7 @@ export interface FingeringViewProps {
   onToggleHole?: (id: HoleId) => void;
   showFingerLabels?: boolean;
   errorHoles?: HoleId[];
-  /** ✋ 손 위치 가이드 오버레이 (앞면 위 반투명 실루엣) */
+  /** 손가락이 구멍을 누르고 떼는 SVG 오버레이 */
   showHandGuide?: boolean;
   /** 뒷면 카드 숨김 (좁은 화면 보조용) */
   hideBack?: boolean;
@@ -76,7 +76,15 @@ function FingeringViewInner({
             errorHoles={errorHoles}
             className="w-full h-auto"
           />
-          {showHandGuide && <HandGuide />}
+          {showHandGuide && (
+            <AnimatedFingerLayer
+              side="front"
+              closed={effClosed}
+              half={effHalf}
+              changed={changed}
+              pulseKey={pulseKey}
+            />
+          )}
         </div>
       </div>
       {!hideBack && (
@@ -84,18 +92,29 @@ function FingeringViewInner({
           <span className="inline-block text-xs font-bold text-subtext bg-bisque rounded-full px-2.5 py-0.5">
             뒷면
           </span>
-          <OcarinaSvg
-            side="back"
-            closed={effClosed}
-            half={effHalf}
-            changed={changed}
-            interactive={interactive}
-            onToggleHole={onToggleHole}
-            showFingerLabels={showFingerLabels}
-            pulseKey={pulseKey}
-            errorHoles={errorHoles}
-            className="w-full h-auto"
-          />
+          <div className="relative">
+            <OcarinaSvg
+              side="back"
+              closed={effClosed}
+              half={effHalf}
+              changed={changed}
+              interactive={interactive}
+              onToggleHole={onToggleHole}
+              showFingerLabels={showFingerLabels}
+              pulseKey={pulseKey}
+              errorHoles={errorHoles}
+              className="w-full h-auto"
+            />
+            {showHandGuide && (
+              <AnimatedFingerLayer
+                side="back"
+                closed={effClosed}
+                half={effHalf}
+                changed={changed}
+                pulseKey={pulseKey}
+              />
+            )}
+          </div>
         </div>
       )}
     </div>

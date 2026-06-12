@@ -43,6 +43,19 @@
   animation: svgHoleRing 0.5s ease-out forwards;
   pointer-events: none;
 }
+.animated-finger {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transition:
+    transform 360ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 260ms ease,
+    filter 260ms ease;
+}
+.animated-finger-tap {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: animatedFingerTap 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
 @keyframes svgHolePulse {
   0% {
     transform: scale(1);
@@ -62,6 +75,17 @@
   100% {
     transform: scale(2.1);
     opacity: 0;
+  }
+}
+@keyframes animatedFingerTap {
+  0% {
+    transform: scale(0.96);
+  }
+  45% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
   }
 }
 
